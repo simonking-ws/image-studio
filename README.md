@@ -9,6 +9,8 @@
 ![ONNX Runtime](https://img.shields.io/badge/推理-ONNX%20Runtime%20CPU-005CED)
 ![离线](https://img.shields.io/badge/运行-完全离线-success)
 
+**[⬇ 下载 Windows 免安装版](https://github.com/simonking-ws/image-studio/releases/latest)**　程序包 + 模型包，解压即用，不需要装 Python
+
 ![主界面](docs/screenshots/main.png)
 
 ## 为什么是它
@@ -35,7 +37,31 @@
 | HTTP API | 界面内一键开启本地 REST 服务（自定义端口、可局域网访问），也可 `--api` 无界面常驻 |
 | 主题 | 深色 / 亮色一键切换（`Ctrl+Shift+T`），记忆选择；棋盘格与图标随主题变化 |
 
-## 快速开始
+## 下载（免安装）
+
+到 [Releases](https://github.com/simonking-ws/image-studio/releases/latest) 下载两个包：
+
+| 附件 | 大小 | 内容 |
+|---|---|---|
+| `ImageStudio-v1.0.0-win64.zip` | 237 MB | 程序本体：exe + 运行时依赖 + 界面资源 + 内置示例 |
+| `models-v1.0.0.zip` | 1.2 GB | 模型：insightface（人脸）+ rembg（抠图）+ LaMa（擦除） |
+
+解压后把 `models` 目录放到 `ImageStudio` 目录里，与 exe 同级，双击即可用：
+
+```
+ImageStudio/
+├── ImageStudio.exe
+├── _internal/
+└── models/          <- 模型包解压到这里
+```
+
+- 模型必须与 exe 同级：程序按 exe 所在目录查找 `models/`
+- 只想用部分功能时，可以只解压需要的子目录，例如只放 `lama_fp32.onnx` 就有智能擦除
+- 系统要求：Windows 10/11 64 位、内存 8GB 起（全部模型加载约 3GB），无需显卡
+
+> 为什么模型单独放：GitHub 单文件上限 100MB，`inswapper_128.onnx`（517MB）、`lama_fp32.onnx`（198MB）等都超限，所以模型走 Release 附件而不是仓库。Release 页附有 SHA256，可核对下载完整性。
+
+## 从源码运行
 
 ```bash
 # 1. 安装依赖
@@ -44,6 +70,7 @@ pip install -r requirements.txt
 # 2. 下载模型（约 1.2GB，走国内镜像，存到项目 models/，不占 C 盘）
 python tools_download_models.py            # 全部：人脸检测 + 换脸 + LaMa 修补
 python tools_download_models.py lama       # 只下智能擦除用的 LaMa（约 208MB）
+#    网络不好时，也可以直接下 Release 里的 models-v1.0.0.zip 解压到项目根目录
 
 # 3. 启动
 python main.py
@@ -270,6 +297,8 @@ dist/ImageStudio/
 - 模型外置在 exe 同级目录（config 自动识别打包环境），升级时只替换 exe，不必重下模型
 - `samples/examples/` 的示例图打进 `_internal`，界面里「或点开一张内置示例」的卡片直接可用
 - 日志：`%LOCALAPPDATA%\image-studio\logs\app.log`
+
+分发给别人时建议拆成两个包传 Release：**程序包**（`dist/ImageStudio`，去掉 `models/`，压完约 237MB）+ **模型包**（`models/`，约 1.2GB）。GitHub 单个附件上限 2GB，`models/` 不能进仓库（单文件 100MB 硬限制）。
 
 ## 常见问题
 
