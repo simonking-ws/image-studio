@@ -1,0 +1,27 @@
+# 模型权重（约 1.2GB）：用 python tools_download_models.py 下载，不进仓库
+models/
+
+# 构建产物
+build/
+dist/
+
+# 开发过程截图（README 用图在 docs/screenshots/）
+samples/*.png
+samples/*.jpg
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 本地配置与日志
+*.log
+.workbuddy/
